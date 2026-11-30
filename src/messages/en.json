@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "title": "Buyutat | A new perspective on your next space",
+    "description": "Step inside Buyutat. Discover the brand through an interactive home, then explore residential and commercial property listings for sale and rent on the existing platform."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "features": "The platform",
+    "how": "How it works",
+    "contact": "Contact",
+    "explore": "Explore properties",
+    "menu": "Open navigation",
+    "close": "Close navigation",
+    "language": "العربية",
+    "switchLanguage": "Switch to Arabic",
+    "light": "Switch to light theme",
+    "dark": "Switch to dark theme",
+    "skip": "Skip to content",
+    "toggleTheme": "Toggle light and dark theme"
+  },
+  "hero": {
+    "eyebrow": "BUYUTAT / A HOME THAT TELLS OUR STORY",
+    "line1": "A city of stories.",
+    "line2": "A place for yours.",
+    "headline": "Step inside.\nFind your next chapter.",
+    "description": "Every room reveals a new perspective. Every step brings your next space a little closer. Welcome to the Buyutat house.",
+    "secondary": "Enter the house",
+    "scroll": "Scroll to enter",
+    "location": "SPACE. POSSIBILITY. BEGINNING.",
+    "caption": "One home. Many possibilities.",
+    "alt": "Aerial view of Damascus and its urban architecture, from the official Buyutat website",
+    "bottomTitle": "The right space starts with a possibility.",
+    "bottomText": "Let’s discover yours together."
+  },
+  "about": {
+    "eyebrow": "01 / THE BUYUTAT PERSPECTIVE",
+    "title": "More than a real estate platform.",
+    "lead": "Good decisions begin with a clearer picture.",
+    "description": "Buyutat brings property discovery, listing details and advertiser contact together, helping your search begin with a clearer picture.",
+    "detail": "From a neighbourhood you know to a possibility you have yet to consider, explore the details that matter to you. Our property platform brings listings, search tools and advertiser contact information together.",
+    "link": "Get to know the platform",
+    "caption": "A little room to get acquainted."
+  },
+  "features": {
+    "eyebrow": "02 / ROOM TO EXPLORE",
+    "title": "Everything you need to discover your property.",
+    "intro": "Start with what matters to you. Let the details bring the possibilities into focus.",
+    "items": [
+      {
+        "title": "Your neighbourhood. Your starting point.",
+        "text": "Start with a location that interests you, then explore current listings and refine your search.",
+        "tag": "LOCATION-BASED DISCOVERY"
+      },
+      {
+        "title": "Space for life. Room for business.",
+        "text": "Explore residential and commercial categories on the existing Buyutat platform.",
+        "tag": "PROPERTY CATEGORIES"
+      },
+      {
+        "title": "The details, in one place.",
+        "text": "Review advertiser-provided photos, prices, areas and descriptions on each listing. Confirm current details directly with the advertiser.",
+        "tag": "A CLEARER VIEW"
+      },
+      {
+        "title": "A purchase. A rental. A next step.",
+        "text": "Browse sale and rental listings, then contact the relevant party when a property interests you.",
+        "tag": "BUY & RENT"
+      }
+    ],
+    "cta": "Start exploring"
+  },
+  "architecture": {
+    "eyebrow": "03 / A DIFFERENT DIMENSION",
+    "title": "A little perspective changes everything.",
+    "description": "Take a closer look at space, light and architectural form through an interactive study.",
+    "disclaimer": "Illustrative architectural concept. Not an actual Buyutat property or a project offered for sale.",
+    "activate": "Explore in 3D",
+    "loading": "Preparing the architectural view…",
+    "hint": "Drag to rotate · Scroll to zoom",
+    "reset": "Reset view",
+    "static": "Return to static view",
+    "unavailable": "Interactive 3D is unavailable on this device. The architectural illustration remains available.",
+    "reduced": "Motion is reduced according to your device preference. You can still open the interactive view.",
+    "alt": "Illustrative isometric study of a modern residential building with terraces and warm architectural materials",
+    "staticLabel": "01 / CONCEPT"
+  },
+  "damascus": {
+    "eyebrow": "A WINDOW ON POSSIBILITY",
+    "title": "Beyond these walls,\npossibility awaits.",
+    "subtitle": "A place to live. Space to build.",
+    "description": "A familiar neighbourhood, a place for your business, a fresh beginning. Explore what is currently advertised on the platform and decide which details matter to you.",
+    "label": "YOUR STARTING POINT",
+    "market": "Current platform listings",
+    "cta": "Explore the possibilities",
+    "alt": "Panoramic cityscape of Damascus featured on the Buyutat platform"
+  },
+  "how": {
+    "eyebrow": "05 / YOUR NEXT CHAPTER",
+    "title": "Your journey to the right property.",
+    "intro": "The discovery continues on buyutat.com, our existing real estate platform.",
+    "steps": [
+      {
+        "title": "Visit Buyutat",
+        "text": "Open the property platform from any Explore Properties button."
+      },
+      {
+        "title": "Set your preferences",
+        "text": "Choose a location, property type, sale or rental, and the filters that fit your search."
+      },
+      {
+        "title": "Explore the possibilities",
+        "text": "Browse the matching listings and compare the details that matter to you."
+      },
+      {
+        "title": "Look a little closer",
+        "text": "Open the listing to review the photos, advertised price, area and description."
+      },
+      {
+        "title": "Make the connection",
+        "text": "Use the contact information on the listing to ask questions and arrange the next step."
+      }
+    ]
+  },
+  "preview": {
+    "eyebrow": "06 / FROM DISCOVERY TO DETAIL",
+    "title": "Meet your next starting point.",
+    "description": "A look inside the real Buyutat platform. Search, explore and open the details — all on buyutat.com.",
+    "tabs": ["The homepage", "Property listings", "Property search", "Listing details"],
+    "alts": [
+      "Actual Buyutat homepage showing the Damascus property search",
+      "Actual Buyutat property listings for the Mazzeh neighbourhood",
+      "Actual Buyutat search interface with property filters",
+      "Actual Buyutat property page with photographs and advertiser-provided details"
+    ],
+    "note": "Actual platform captures · November 2026. Listings and availability may change.",
+    "cta": "Visit Buyutat platform",
+    "open": "Open this page on Buyutat"
+  },
+  "faq": {
+    "eyebrow": "07 / A FEW THINGS TO KNOW",
+    "title": "Clear answers.\nA confident next step.",
+    "items": [
+      {
+        "q": "What is Buyutat?",
+        "a": "Buyutat is a real estate discovery platform. This website introduces the brand; the existing platform at buyutat.com handles property listings, search and listing details."
+      },
+      {
+        "q": "How do I search by location?",
+        "a": "Choose a location using the search tools on buyutat.com, review the current listings and contact the advertiser to confirm the details."
+      },
+      {
+        "q": "How can I search for properties?",
+        "a": "Select Explore Properties to open buyutat.com. Use the platform's location, property type, price and sale or rental filters to refine your search."
+      },
+      {
+        "q": "What property types are available?",
+        "a": "The platform includes residential and commercial categories. The exact types and available listings depend on the current advertisements on buyutat.com."
+      },
+      {
+        "q": "How can I access the property platform?",
+        "a": "Use any Explore Properties or Visit Buyutat Platform link. These open the original Buyutat website, where you can browse listings and contact advertisers."
+      },
+      {
+        "q": "Is Buyutat accessible on mobile?",
+        "a": "Yes. You can open this brand website and the existing Buyutat platform from a mobile browser. No app installation is required to visit the websites."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "LET'S START A CONVERSATION",
+    "title": "Your next property discovery starts here.",
+    "description": "Your next step starts here. Explore property listings and take a closer look at a space that interests you.",
+    "wael": "Eng. Wael Dhou Al-Ghina",
+    "hussein": "Hussein Alaghbar",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "email": "Email Buyutat",
+    "website": "Property platform",
+    "footerText": "Buyutat — a new perspective on your next space.",
+    "social": "Follow Buyutat",
+    "privacy": "Privacy policy",
+    "rights": "Buyutat. All rights reserved.",
+    "back": "Back to top",
+    "platformNote": "Property listings and search are provided on buyutat.com."
+  },
+  "house": {
+    "label": "The Buyutat house journey",
+    "room": "ROOM",
+    "of": "OF",
+    "next": "Next room",
+    "previous": "Previous room",
+    "simple": "Simple view",
+    "immersive": "Enter the immersive house",
+    "map": "Room guide",
+    "closeMap": "Close room guide",
+    "loading": "Opening the house…",
+    "hint": "Scroll to move through the house",
+    "keyboard": "You can also choose a room from the guide or use the navigation buttons.",
+    "fallback": "A simpler view is available, with the same content at a gentler pace.",
+    "concept": "A virtual home introducing Buyutat, not a property offered for sale.",
+    "rooms": [
+      "The entrance",
+      "The living room",
+      "The gallery",
+      "The winter garden",
+      "The study",
+      "The screening room",
+      "The library",
+      "The terrace"
+    ],
+    "roomNotes": [
+      "Open the door to a new chapter",
+      "A little room to get acquainted",
+      "Discover what the platform offers",
+      "Give possibility a new perspective",
+      "Plan your next move",
+      "See the real platform in action",
+      "Make room for your questions",
+      "Let’s open a conversation"
+    ]
+  }
+}
