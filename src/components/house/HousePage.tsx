@@ -1,4 +1,5 @@
 import { HouseExperience } from './HouseExperience';
+import Image from 'next/image';
 import { Navbar } from '@/components/layout/Navbar';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { Arrow } from '@/components/ui/Icon';
@@ -13,12 +14,14 @@ function Room({
   t,
   children,
   wide = false,
+  label,
 }: {
   id: string;
   index: number;
   t: Messages['house'];
   children: React.ReactNode;
   wide?: boolean;
+  label: string;
 }) {
   return (
     <section
@@ -32,6 +35,7 @@ function Room({
         <span>0{index + 1} / 08</span>
       </div>
       <div className="room-copy" role="region" tabIndex={0} aria-label={t.rooms[index]}>
+        <p className="section-label">{label}</p>
         <div className="room-name">
           <span className="room-number">0{index + 1}</span>
           <div>
@@ -41,6 +45,24 @@ function Room({
         </div>
         {children}
       </div>
+      {index === 0 && (
+        <div className="property-hero-visual">
+          <Image
+            src="/images/damascus.webp"
+            alt=""
+            fill
+            priority
+            fetchPriority="high"
+            sizes="(max-width: 700px) 90vw, 48vw"
+            quality={75}
+          />
+          <div className="property-visual-label">
+            <span>BUYUTAT</span>
+            <strong>REAL ESTATE</strong>
+          </div>
+          <div className="property-visual-tag">buyutat.com</div>
+        </div>
+      )}
     </section>
   );
 }
@@ -53,26 +75,48 @@ export function HousePage({ locale, t }: { locale: Locale; t: Messages }) {
       </a>
       <Navbar locale={locale} t={t.nav} />
       <main id="main" className="house-story">
-        <Room id="home" index={0} t={t.house}>
+        <Room id="home" index={0} t={t.house} label={t.landing.sectionLabels[0]}>
+          <p className="platform-eyebrow">{t.landing.eyebrow}</p>
           <h1 id="home-title">{t.hero.headline}</h1>
           <p className="room-lead">{t.hero.description}</p>
+          <form
+            className="property-search"
+            action="https://buyutat.com/search-results/"
+            method="get"
+            role="search"
+          >
+            <label htmlFor="property-keyword">{t.landing.searchLabel}</label>
+            <div>
+              <input
+                id="property-keyword"
+                name="keyword"
+                type="search"
+                placeholder={t.landing.searchPlaceholder}
+                maxLength={150}
+              />
+              <button type="submit">{t.landing.searchButton}</button>
+            </div>
+          </form>
           <div className="room-actions">
-            <a className="button button-gold" href="#about">
-              {t.hero.secondary}
-              <Arrow />
-            </a>
-            <a className="text-link" href={platform}>
+            <a className="button button-gold" href={platform}>
               {t.nav.explore}
-              <Arrow diagonal />
+            </a>
+            <a className="text-link" href="#how">
+              {t.nav.how}
             </a>
           </div>
+          <ul className="property-categories" aria-label={t.landing.categoriesLabel}>
+            {t.landing.categories.map((category) => (
+              <li key={category}>{category}</li>
+            ))}
+          </ul>
           <div className="entry-instruction" id="architecture">
             <span className="scroll-line" />
             <p>{t.house.hint}</p>
           </div>
           <p className="room-concept">{t.house.concept}</p>
         </Room>
-        <Room id="about" index={1} t={t.house}>
+        <Room id="about" index={1} t={t.house} label={t.landing.sectionLabels[1]}>
           <h2 id="about-title">{t.about.title}</h2>
           <p className="room-lead">{t.about.lead}</p>
           <p>{t.about.description}</p>
@@ -83,7 +127,7 @@ export function HousePage({ locale, t }: { locale: Locale; t: Messages }) {
             <Arrow diagonal />
           </a>
         </Room>
-        <Room id="features" index={2} t={t.house}>
+        <Room id="features" index={2} t={t.house} label={t.landing.sectionLabels[2]}>
           <h2 id="features-title">{t.features.title}</h2>
           <p>{t.features.intro}</p>
           <div className="gallery-features">
@@ -103,7 +147,7 @@ export function HousePage({ locale, t }: { locale: Locale; t: Messages }) {
             <Arrow diagonal />
           </a>
         </Room>
-        <Room id="damascus" index={3} t={t.house}>
+        <Room id="damascus" index={3} t={t.house} label={t.landing.sectionLabels[3]}>
           <p className="eyebrow">{t.damascus.eyebrow}</p>
           <h2 id="damascus-title">{t.damascus.title}</h2>
           <p className="room-lead">{t.damascus.subtitle}</p>
@@ -113,7 +157,7 @@ export function HousePage({ locale, t }: { locale: Locale; t: Messages }) {
             <Arrow diagonal />
           </a>
         </Room>
-        <Room id="how" index={4} t={t.house}>
+        <Room id="how" index={4} t={t.house} label={t.landing.sectionLabels[4]}>
           <h2 id="how-title">{t.how.title}</h2>
           <p>{t.how.intro}</p>
           <ol className="study-steps">
@@ -128,7 +172,7 @@ export function HousePage({ locale, t }: { locale: Locale; t: Messages }) {
             ))}
           </ol>
         </Room>
-        <Room id="platform" index={5} t={t.house} wide>
+        <Room id="platform" index={5} t={t.house} label={t.landing.sectionLabels[5]} wide>
           <h2 id="platform-title">{t.preview.title}</h2>
           <p>{t.preview.description}</p>
           <PlatformPreview t={t.preview} />
@@ -137,7 +181,7 @@ export function HousePage({ locale, t }: { locale: Locale; t: Messages }) {
             <Arrow diagonal />
           </a>
         </Room>
-        <Room id="faq" index={6} t={t.house}>
+        <Room id="faq" index={6} t={t.house} label={t.landing.sectionLabels[6]}>
           <h2 id="faq-title">{t.faq.title}</h2>
           <div className="faq-list house-faq">
             {t.faq.items.map((item, i) => (
@@ -152,7 +196,7 @@ export function HousePage({ locale, t }: { locale: Locale; t: Messages }) {
             ))}
           </div>
         </Room>
-        <Room id="contact" index={7} t={t.house} wide>
+        <Room id="contact" index={7} t={t.house} label={t.landing.sectionLabels[7]} wide>
           <h2 id="contact-title">{t.contact.title}</h2>
           <p>{t.contact.description}</p>
           <a className="button button-gold" href={platform}>

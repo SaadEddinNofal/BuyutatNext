@@ -116,7 +116,7 @@
   align-items: center;
   color: #f6edc9;
   opacity: 0.8;
-  font-family: 'Manrope Variable', sans-serif;
+  font-family: var(--font-latin), sans-serif;
   font-size: 8px;
   letter-spacing: 0.17em;
 }
@@ -174,7 +174,7 @@
 }
 .room-number {
   font:
-    400 36px/1 'Manrope Variable',
+    400 36px/1 var(--font-latin),
     sans-serif;
   letter-spacing: -0.055em;
   color: var(--accent);
@@ -449,7 +449,7 @@ html[lang='ar'] .house-faq details > p {
   display: flex;
   align-items: center;
   gap: 15px;
-  font-family: 'Manrope Variable', sans-serif;
+  font-family: var(--font-latin), sans-serif;
   font-size: 13px;
   margin-top: 25px;
 }

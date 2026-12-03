@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Buyutat | A new perspective on your next space",
-    "description": "Step inside Buyutat. Discover the brand through an interactive home, then explore residential and commercial property listings for sale and rent on the existing platform."
+    "title": "Buyutat Real Estate | Discover your next property",
+    "description": "Explore residential and commercial properties for sale and rent with Buyutat. Search by location, review photos, prices and details, and contact advertisers directly."
   },
   "nav": {
     "home": "Home",
@@ -23,8 +23,8 @@
     "eyebrow": "BUYUTAT / A HOME THAT TELLS OUR STORY",
     "line1": "A city of stories.",
     "line2": "A place for yours.",
-    "headline": "Step inside.\nFind your next chapter.",
-    "description": "Every room reveals a new perspective. Every step brings your next space a little closer. Welcome to the Buyutat house.",
+    "headline": "Your next space.\nStarts with Buyutat.",
+    "description": "A place to call home. A space for your business. Explore properties for sale and rent, with the details that help you choose.",
     "secondary": "Enter the house",
     "scroll": "Scroll to enter",
     "location": "SPACE. POSSIBILITY. BEGINNING.",
@@ -190,8 +190,8 @@
     "of": "OF",
     "next": "Next room",
     "previous": "Previous room",
-    "simple": "Simple view",
-    "immersive": "Enter the immersive house",
+    "simple": "Back to the platform view",
+    "immersive": "Try the virtual tour",
     "map": "Room guide",
     "closeMap": "Close room guide",
     "loading": "Opening the house…",
@@ -218,6 +218,24 @@
       "See the real platform in action",
       "Make room for your questions",
       "Let’s open a conversation"
+    ]
+  },
+  "landing": {
+    "eyebrow": "BUYUTAT REAL ESTATE",
+    "searchLabel": "Where is your next space?",
+    "searchPlaceholder": "Enter an area or search keyword",
+    "searchButton": "Search",
+    "categoriesLabel": "Property options",
+    "categories": ["Buy & rent", "Residential & commercial", "Direct contact"],
+    "sectionLabels": [
+      "Discover Buyutat",
+      "Our platform",
+      "Find your fit",
+      "Room for possibility",
+      "From search to contact",
+      "Inside the platform",
+      "Your questions, answered",
+      "Let’s talk"
     ]
   }
 }

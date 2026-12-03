@@ -24,6 +24,12 @@ for (const locale of ['ar', 'en']) {
       new RegExp(`<html[^>]*lang="${locale}"[^>]*dir="${locale === 'ar' ? 'rtl' : 'ltr'}"`),
     );
   });
+  await check(`${locale}: default platform view and working native search contract`, () => {
+    assert.match(pages[locale], /data-view="simple"/);
+    assert.doesNotMatch(pages[locale], /<canvas\b/);
+    assert.match(pages[locale], /action="https:\/\/buyutat.com\/search-results\/"/);
+    assert.match(pages[locale], /name="keyword"/);
+  });
   await check(`${locale}: exactly one server-rendered H1 and all key sections`, () => {
     assert.equal((pages[locale].match(/<h1\b/g) || []).length, 1);
     for (const id of [

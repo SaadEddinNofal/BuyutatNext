@@ -2,8 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { Component, useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion } from 'motion/react';
+import { Component, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useTheme } from 'next-themes';
 import type { Messages } from '@/lib/i18n';
 import { Arrow } from '@/components/ui/Icon';
@@ -30,42 +29,14 @@ class SceneBoundary extends Component<
 export function HouseExperience({ children, t }: { children: ReactNode; t: Messages['house'] }) {
   const root = useRef<HTMLDivElement>(null),
     progress = useRef(0);
+  const pendingRoom = useRef<number | null>(null);
   const [active, setActive] = useState(0),
-    [simple, setSimple] = useState(false),
+    [simple, setSimple] = useState(true),
     [mapOpen, setMapOpen] = useState(false);
   const [loadScene, setLoadScene] = useState(false),
     [ready, setReady] = useState(false),
     [failed, setFailed] = useState(false);
   const { resolvedTheme } = useTheme();
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const preference = localStorage.getItem('buyutat-house-view');
-    const useSimple = preference === 'simple' || (!preference && reduced.matches);
-    const activate = () => {
-      setLoadScene(true);
-      window.removeEventListener('wheel', activate);
-      window.removeEventListener('touchmove', activate);
-      window.removeEventListener('scroll', activate);
-    };
-    const timer = window.setTimeout(() => {
-      setSimple(useSimple);
-      if (!useSimple) {
-        if (window.scrollY > 20) activate();
-        else {
-          window.addEventListener('wheel', activate, { passive: true });
-          window.addEventListener('touchmove', activate, { passive: true });
-          window.addEventListener('scroll', activate, { passive: true });
-        }
-      }
-    }, 160);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('wheel', activate);
-      window.removeEventListener('touchmove', activate);
-      window.removeEventListener('scroll', activate);
-    };
-  }, []);
 
   useEffect(() => {
     if (!mapOpen) return;
@@ -79,18 +50,14 @@ export function HouseExperience({ children, t }: { children: ReactNode; t: Messa
     return () => window.removeEventListener('keydown', onKey);
   }, [mapOpen]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
       const stages = roomIds.map((id) => document.getElementById(id));
-      const probe = window.scrollY + window.innerHeight * 0.4;
+      const probe = window.scrollY;
       const centers = stages.map((el) =>
-        el
-          ? el.getBoundingClientRect().top +
-            window.scrollY +
-            Math.min(el.offsetHeight * 0.3, window.innerHeight * 0.4)
-          : 0,
+        el ? el.getBoundingClientRect().top + window.scrollY : 0,
       );
       let value = 0;
       for (let i = 0; i < centers.length - 1; i++) {
@@ -109,7 +76,15 @@ export function HouseExperience({ children, t }: { children: ReactNode; t: Messa
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    update();
+    // Measure the NEW layout and align it before mounting WebGL. Otherwise the
+    // old reading-mode scroll position sends the camera flying through rooms.
+    if (pendingRoom.current !== null) {
+      const id = roomIds[pendingRoom.current];
+      document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' });
+      pendingRoom.current = null;
+      update();
+      setLoadScene(!simple);
+    } else update();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
@@ -120,15 +95,12 @@ export function HouseExperience({ children, t }: { children: ReactNode; t: Messa
   }, [simple]);
 
   const toggle = () => {
-    const next = !simple;
-    setSimple(next);
-    localStorage.setItem('buyutat-house-view', next ? 'simple' : 'immersive');
-    if (!next) setLoadScene(true);
-    requestAnimationFrame(() =>
-      document
-        .getElementById(roomIds[active])
-        ?.scrollIntoView({ behavior: 'instant', block: 'start' }),
-    );
+    pendingRoom.current = active;
+    setLoadScene(false);
+    setReady(false);
+    setFailed(false);
+    setMapOpen(false);
+    setSimple(!simple);
   };
   const move = (index: number) => {
     document.getElementById(roomIds[index])?.scrollIntoView({
@@ -148,22 +120,11 @@ export function HouseExperience({ children, t }: { children: ReactNode; t: Messa
       data-scene-ready={ready && !failed}
     >
       <div className="house-world" aria-hidden="true">
-        <Image
-          src="/images/house-entry.svg"
-          alt=""
-          fill
-          priority
-          fetchPriority="high"
-          className="house-static"
-          sizes="100vw"
-        />
+        {!simple && (
+          <Image src="/images/house-entry.svg" alt="" fill className="house-static" sizes="100vw" />
+        )}
         {loadScene && !simple && !failed && (
-          <motion.div
-            className="house-webgl"
-            initial={false}
-            animate={{ opacity: ready ? 1 : 0 }}
-            transition={{ duration: 1.1 }}
-          >
+          <div className="house-webgl" style={{ opacity: ready ? 1 : 0 }}>
             <SceneBoundary onFailure={() => setFailed(true)}>
               <HouseScene
                 progress={progress}
@@ -172,15 +133,16 @@ export function HouseExperience({ children, t }: { children: ReactNode; t: Messa
                 onFailure={() => setFailed(true)}
               />
             </SceneBoundary>
-          </motion.div>
+          </div>
         )}
         <div className="house-world-shade" />
       </div>
       <div className="house-view-controls">
         <button type="button" onClick={toggle}>
           {simple ? t.immersive : t.simple}
-          <span aria-hidden="true">{simple ? '↗' : '−'}</span>
+          <span aria-hidden="true">{simple ? '3D' : '−'}</span>
         </button>
+        {loadScene && !ready && !failed && !simple && <span role="status">{t.loading}</span>}
         {failed && !simple && <span role="status">{t.fallback}</span>}
       </div>
       {children}

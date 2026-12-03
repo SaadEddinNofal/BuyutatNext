@@ -8,6 +8,7 @@ export function BrandLogo({ alt, priority = false }: { alt: string; priority?: b
         alt={alt}
         width={1000}
         height={240}
+        sizes="(max-width: 700px) 155px, 230px"
         priority={priority}
       />
       <Image
@@ -16,6 +17,7 @@ export function BrandLogo({ alt, priority = false }: { alt: string; priority?: b
         alt={alt}
         width={1000}
         height={240}
+        sizes="(max-width: 700px) 155px, 230px"
         priority={priority}
       />
     </>

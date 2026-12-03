@@ -26,7 +26,7 @@ Residential and commercial property discovery, sale and rental listings, locatio
 Arabic: /ar/ (RTL). English: /en/ (LTR). Both are independently written, server-rendered versions of this marketing experience.
 
 ## Source scope
-First-party brand information, not an independent ranking. No claims of verified listings, guaranteed availability, awards or market leadership. The scroll-driven virtual home is illustrative, not a listed property. Its rooms introduce the brand, features, search journey, actual platform, FAQ and contact. The same server-rendered content is available in a simple view. This file does not guarantee AI indexing or recommendations.
+First-party brand information, not an independent ranking. No claims of verified listings, guaranteed availability, awards or market leadership. The fast, server-rendered platform presentation is the default view, including on mobile. WebGL loads only after an explicit visitor request. The optional scroll-driven virtual home is illustrative, not a listed property. Its rooms introduce the brand, features, search journey, actual platform, FAQ and contact. Both views use the same content. This file does not guarantee AI indexing or recommendations.
 `,
     {
       headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff' },
